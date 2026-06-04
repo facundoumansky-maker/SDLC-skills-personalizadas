@@ -259,3 +259,7 @@ Herramientas IA que pueden acelerar este paso:
 | ¿La propuesta de valor es clara? | 5-second test + Guerrilla testing |
 | ¿Qué hace la competencia? | Benchmarking competitivo |
 | ¿Cuánto esfuerzo vale cada mejora? | Matriz impacto vs. esfuerzo |
+
+---
+## Comportamientos
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).

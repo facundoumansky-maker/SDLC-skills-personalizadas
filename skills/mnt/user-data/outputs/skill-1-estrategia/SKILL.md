@@ -30,11 +30,12 @@ patrón sistemáticamente.
 ## Carga de contexto persistente
 
 Al activarte:
-1. Buscá `.sdlc-context.json` en la raíz del proyecto.
-2. Si **existe** → leé `stages.skill-1-estrategia.status` y el objeto `context`.
+1. Leé `~/.config/opencode/.sdlc-projects.json` para obtener el proyecto activo.
+2. Cargá el contexto desde `~/.config/opencode/projects/<archivo>`.
+3. Revisá `stages.skill-1-estrategia.status`:
    - Si `status === "completed"` → la etapa ya se completó. Informalo y preguntá si querés revisarla.
    - Si `status === "pending"` o `"in_progress"` → continuá donde se dejó.
-3. Si **no existe** → informá que falta el contexto inicial y solicitá activar `skill-0-intake` primero.
+4. Si no hay proyecto activo o no existe el archivo → informá que falta el contexto inicial y solicitá activar `skill-0-intake` primero.
 
 ---
 
@@ -286,7 +287,7 @@ Al completar los 4 entregables de la Etapa 1:
 1. **Presentá** el output completo al humano: Problem Statement, Diagnóstico, Principios rectores y North Star.
 2. **Preguntá:** *"¿Querés corregir, agregar o confirmar este output antes de guardarlo?"*
 3. **Mergeá** su feedback en los entregables.
-4. **Actualizá `.sdlc-context.json`** en la raíz del proyecto:
+4. **Actualizá el archivo de contexto del proyecto** en `~/.config/opencode/projects/<archivo>`:
    ```json
    {
      "project": {
@@ -332,6 +333,7 @@ Al completar los 4 entregables de la Etapa 1:
 - Documentar explícitamente lo que se descartó y por qué
 - Requerir validación humana al cierre de cada entregable antes de avanzar
 - Actualizar el bloque de contexto al finalizar la etapa
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).
 
 ## Comportamientos prohibidos
 

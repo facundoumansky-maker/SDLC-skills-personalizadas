@@ -1,0 +1,64 @@
+{
+  "project": {
+    "name": "Pasillo (Run Run 6)",
+    "currentStage": "skill-1-estrategia",
+    "status": "active",
+    "lastUpdated": "2026-06-03T17:50:00-03:00"
+  },
+  "stages": {
+    "skill-0-intake": {
+      "status": "completed",
+      "completedAt": "2026-06-03T17:50:00-03:00",
+      "output": {
+        "pedidoAparente": "Construir el MVP de Run Run con foco en comunidad (Pasillo). Problema real: baja adopción de RR6. Pasillo es la palanca de comunidad + talento priorizada por XD + Tech.",
+        "cicloDeVida": "Crecimiento — RR6 existe con baja adopción. Pasillo es la feature crítica para impulsar engagement y validar el modelo de producto completo.",
+        "confianzaDiagnostico": "Alta",
+        "restricciones": {
+          "negocio": [
+            "Proyecto interno Flux IT",
+            "Baja adopción de Run Run 6 es el problema de negocio real",
+            "XD priorizó comunidad + talento por interés comercial, alineado con Tech",
+            "PL + XD Lead + UX + UI + equipo de desarrollo asignados"
+          ],
+          "tecnicas": [
+            "Run Run 6 existe como plataforma integrada",
+            "Notificaciones por mail y por Run Run",
+            "Stack por confirmar"
+          ],
+          "contexto": [
+            "Insight de scroll lineal validado con entrevistas a Fluxers",
+            "HMW de zonificación = interpretación del equipo UX (no testeada aún)",
+            "Sin métricas baseline de uso de Pasillo",
+            "No se testearon conceptos de la solución propuesta",
+            "MVP aprende a construir con visión de producto"
+          ]
+        },
+        "vaciosCriticos": [
+          "Validar con Fluxers que la zonificación fija es la solución correcta",
+          "Establecer métricas baseline antes del cambio para medir impacto en adopción",
+          "Definir plazos y roadmap del release"
+        ],
+        "proximaEtapa": "skill-1-estrategia"
+      }
+    }
+  },
+  "context": {
+    "pedidoAparente": "Construir el MVP de Run Run con foco en comunidad (Pasillo). Problema real: baja adopción de RR6.",
+    "pedidoReformulado": "Pasillo es la feature crítica para que los Fluxers vuelvan voluntariamente a RR6 y validen el modelo de plataforma integral. La estructura debe priorizar la desconexión pasiva y al mismo tiempo impulsar la adopción.",
+    "cicloDeVida": "Crecimiento — RR6 existe con baja adopción. Pasillo es feature de retención priorizada por XD.",
+    "restricciones": {
+      "negocio": ["Proyecto interno Flux IT", "Baja adopción de RR6", "XD priorizó comunidad + talento", "PL + XD Lead + UX + UI + dev asignados"],
+      "tecnicas": ["RR6 existe como plataforma integrada", "Notificaciones por mail y RR", "Stack por confirmar"],
+      "contexto": ["Insight de scroll lineal validado con entrevistas", "HMW de zonificación = hipótesis (no testeada)", "Sin métricas baseline", "No se testearon conceptos", "Equipo aprende a construir con visión de producto"]
+    },
+    "vaciosCriticos": ["Validar zonificación con Fluxers", "Establecer métricas baseline", "Definir plazos y roadmap"],
+    "proximaEtapa": "skill-1-estrategia",
+    "decisiones": [
+      {
+        "fecha": "2026-06-03",
+        "decision": "Arrancar por Estrategia (Skill 1) antes de diseñar. El problema real está validado pero la solución propuesta no. Se necesita Problem Statement, principios rectores y North Star alineados al objetivo de adopción.",
+        "quien": "Intake + validación humana"
+      }
+    ]
+  }
+}

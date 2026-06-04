@@ -1,0 +1,12 @@
+{
+  "activo": "pasillo-runrun",
+  "proyectos": {
+    "pasillo-runrun": {
+      "nombre": "Pasillo (Run Run)",
+      "descripcion": "MVP de Run Run - plataforma integral de experiencia del empleado",
+      "creado": "2026-06-03T17:50:00-03:00",
+      "archivo": "pasillo-runrun.json",
+      "directorio": "/Users/facundoumansky/Documents/SDLC/SDLC 1"
+    }
+  }
+}

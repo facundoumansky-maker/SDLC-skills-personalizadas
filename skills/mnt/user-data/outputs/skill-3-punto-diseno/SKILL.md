@@ -33,12 +33,13 @@ si el rumbo es el correcto.
 ## Carga de contexto persistente
 
 Al activarte:
-1. Buscá `.sdlc-context.json` en la raíz del proyecto.
-2. Si **existe** → leé `stages.skill-3-punto-diseno.status` y el objeto `context`.
+1. Leé `~/.config/opencode/.sdlc-projects.json` para obtener el proyecto activo.
+2. Cargá el contexto desde `~/.config/opencode/projects/<archivo>`.
+3. Revisá `stages.skill-3-punto-diseno.status`:
    - Si `status === "completed"` → la etapa ya se completó. Informalo y preguntá si querés revisarla.
    - Si `status === "pending"` o `"in_progress"` → continuá donde se dejó.
    - Usá `context.hallazgosPrincipales` y `context.preguntaCentral` como input.
-3. Si **no existe** → informá que falta el contexto y solicitá activar `skill-0-intake` primero.
+4. Si no hay proyecto activo o no existe el archivo → informá que falta el contexto y solicitá activar `skill-0-intake` primero.
 
 ---
 
@@ -352,7 +353,7 @@ Después del Design Critique (pase lo que pase):
 1. **Presentá** el output final al humano: oportunidades priorizadas, POV, HMWs y Brief Creativo.
 2. **Preguntá:** *"¿Querés corregir, agregar o confirmar este output antes de guardarlo?"*
 3. **Mergeá** su feedback (incluyendo el resultado del Design Critique).
-4. **Actualizá `.sdlc-context.json`** en la raíz del proyecto:
+4. **Actualizá el archivo de contexto del proyecto** en `~/.config/opencode/projects/<archivo>`:
    ```json
    {
      "project": {
@@ -400,6 +401,7 @@ Después del Design Critique (pase lo que pase):
 - Convocar Design Critique antes de considerar la etapa cerrada
 - Si el critique rechaza, documentar qué revisar y volver sin resistencia
 - Actualizar el bloque de contexto al finalizar
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).
 
 ## Comportamientos prohibidos
 

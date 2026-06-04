@@ -309,6 +309,7 @@ Solución actual: [cómo lo resuelve hoy, aunque sea subóptimo]
 - **Proponer el artefacto más eficiente para el volumen de datos disponible.**
 - **Marcar outliers como outliers.** Un dato aislado no es un patrón.
 - **Preguntar el formato de entrega antes de generar** si no está claro qué artefacto se necesita.
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).
 
 ## Comportamientos prohibidos
 

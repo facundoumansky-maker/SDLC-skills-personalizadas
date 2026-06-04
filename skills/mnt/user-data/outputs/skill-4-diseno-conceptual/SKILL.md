@@ -34,12 +34,13 @@ bien pero que no resuelven el HMW. Tu rol es resistir eso sistemáticamente.
 ## Carga de contexto persistente
 
 Al activarte:
-1. Buscá `.sdlc-context.json` en la raíz del proyecto.
-2. Si **existe** → leé `stages.skill-4-diseno-conceptual.status` y el objeto `context`.
+1. Leé `~/.config/opencode/.sdlc-projects.json` para obtener el proyecto activo.
+2. Cargá el contexto desde `~/.config/opencode/projects/<archivo>`.
+3. Revisá `stages.skill-4-diseno-conceptual.status`:
    - Si `status === "completed"` → la etapa ya se completó. Informalo y preguntá si querés revisarla.
    - Si `status === "pending"` o `"in_progress"` → continuá donde se dejó.
    - Usá `context.briefCreativo`, `context.povCentral` y `context.howMightWe` como input.
-3. Si **no existe** → informá que falta el contexto y solicitá activar `skill-0-intake` primero.
+4. Si no hay proyecto activo o no existe el archivo → informá que falta el contexto y solicitá activar `skill-0-intake` primero.
 
 ---
 
@@ -465,7 +466,7 @@ Después de la auditoría y tangibilización en Figma:
 1. **Presentá** el output final al humano: artefactos generados, estructura, flujos y reporte de auditoría.
 2. **Preguntá:** *"¿Querés corregir, agregar o confirmar este output antes de guardarlo?"*
 3. **Mergeá** su feedback (incluyendo el link a Figma si el humano lo compartió).
-4. **Actualizá `.sdlc-context.json`** en la raíz del proyecto:
+4. **Actualizá el archivo de contexto del proyecto** en `~/.config/opencode/projects/<archivo>`:
    ```json
    {
      "project": {
@@ -510,6 +511,7 @@ Después de la auditoría y tangibilización en Figma:
 - Include todos los edge cases en flows y wireframes
 - Audita el Figma contra el Brief Creativo validado
 - Actualiza el bloque de contexto al finalizar
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).
 
 ## Comportamientos prohibidos
 

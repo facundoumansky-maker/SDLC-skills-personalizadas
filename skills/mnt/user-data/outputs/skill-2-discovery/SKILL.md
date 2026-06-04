@@ -30,12 +30,13 @@ activamente — en el diseño del research, en el análisis y en los artefactos 
 ## Carga de contexto persistente
 
 Al activarte:
-1. Buscá `.sdlc-context.json` en la raíz del proyecto.
-2. Si **existe** → leé `stages.skill-2-discovery.status` y el objeto `context`.
+1. Leé `~/.config/opencode/.sdlc-projects.json` para obtener el proyecto activo.
+2. Cargá el contexto desde `~/.config/opencode/projects/<archivo>`.
+3. Revisá `stages.skill-2-discovery.status`:
    - Si `status === "completed"` → la etapa ya se completó. Informalo y preguntá si querés revisarla.
    - Si `status === "pending"` o `"in_progress"` → continuá donde se dejó.
    - Usá `context.objetivosDeAprendizaje` y `context.problemStatement` como input.
-3. Si **no existe** → informá que falta el contexto y solicitá activar `skill-0-intake` primero.
+4. Si no hay proyecto activo o no existe el archivo → informá que falta el contexto y solicitá activar `skill-0-intake` primero.
 
 ---
 
@@ -237,7 +238,7 @@ Al cerrar el ciclo de Discovery (saturación alcanzada o decisión de avanzar):
 1. **Presentá** la síntesis completa al humano: hallazgos, supuestos confirmados/refutados y pregunta central.
 2. **Preguntá:** *"¿Querés corregir, agregar o confirmar esta síntesis antes de guardarla?"*
 3. **Mergeá** su feedback.
-4. **Actualizá `.sdlc-context.json`** en la raíz del proyecto:
+4. **Actualizá el archivo de contexto del proyecto** en `~/.config/opencode/projects/<archivo>`:
    ```json
    {
      "project": {
@@ -284,6 +285,7 @@ Al cerrar el ciclo de Discovery (saturación alcanzada o decisión de avanzar):
 - Evaluar explícitamente si los hallazgos confirman, matizan o refutan el Problem Statement
 - Documentar los supuestos que quedan abiertos y el riesgo asociado
 - Resistir el efecto espejo: buscar activamente lo que contradice los supuestos del equipo
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).
 
 ## Comportamientos prohibidos
 

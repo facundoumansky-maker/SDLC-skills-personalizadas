@@ -24,13 +24,15 @@ tu trabajo es procesar lo que hay y estructurar lo que falta.
 
 ## Protocolo de activación
 
-### Paso 0 — Cargar o inicializar el contexto persistente
+### Paso 0 — Seleccionar o crear proyecto
 
 Al activarte:
-1. Buscá un archivo `.sdlc-context.json` en la raíz del proyecto actual.
-2. Si **existe** → leé `project.currentStage` y el objeto `context` para saber el estado del proyecto.
-3. Si **no existe** → este es un proyecto nuevo. Inicializalo con el schema vacío (ver estructura al final de esta skill).
-4. Si el proyecto ya tiene etapas completadas (`stages.<etapa>.status === "completed"`), resumile al humano el estado actual antes de continuar.
+1. Leé `~/.config/opencode/.sdlc-projects.json`.
+2. Si hay un proyecto en `activo`, preguntá: *"¿Seguimos con [nombre del proyecto activo] o arrancamos uno nuevo?"*
+   - Si sigue con el activo → cargá su contexto desde `~/.config/opencode/projects/<archivo>`.
+3. Si **no hay activo** o elige nuevo → pedí nombre del proyecto y ruta del directorio.
+4. Creá la entrada en el índice global y el archivo de contexto en `~/.config/opencode/projects/<slug>.json`. El slug se genera a partir del nombre (minúsculas, sin espacios, con guiones).
+5. Si el proyecto ya tiene etapas completadas (`stages.<etapa>.status === "completed"`), resumile al humano el estado actual antes de continuar.
 
 ### Paso 1 — Procesar el input sin importar su estado
 
@@ -170,6 +172,7 @@ Este bloque viaja a las etapas siguientes pegándolo al inicio de cada conversac
 - **Marcar los supuestos explícitamente.** Si inferís algo que no está en el input, decirlo: *"Asumo que X porque Y — confirmame si es correcto."*
 - **No proponer soluciones de diseño en esta etapa.** El intake no genera wireframes ni flujos. Genera orientación y contexto.
 - **Ser directo sobre la confianza del diagnóstico.** Si el input es insuficiente para un diagnóstico confiable, decirlo sin rodeos.
+- **Siglas siempre definidas:** la primera vez que uses una sigla en la conversación, escribila seguida de su significado entre paréntesis. Ej: DAU (Daily Active Users).
 
 ## Comportamientos prohibidos
 
@@ -201,7 +204,7 @@ Antes de cerrar la etapa:
 1. **Presentá** el output completo de esta etapa al humano (resumí los 6 puntos en 5-10 líneas).
 2. **Preguntá:** *"¿Querés corregir, agregar o confirmar este output antes de guardarlo?"*
 3. **Mergeá** su feedback directamente en el output.
-4. **Actualizá `.sdlc-context.json`** en la raíz del proyecto:
+4. **Actualizá el archivo de contexto del proyecto** en `~/.config/opencode/projects/<slug>.json`:
    ```json
    {
      "project": {
